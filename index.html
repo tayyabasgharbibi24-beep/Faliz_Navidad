@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad — Experiencia Editorial 3D Interactiva</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <button type="button" class="back-scene-btn" id="back-scene-btn">← Volver</button>
+
+  <button type="button" class="audio-toggle" id="audio-toggle" aria-pressed="false">
+    <span class="audio-dot"></span>
+    <span id="audio-label">Música: OFF</span>
+  </button>
+
+  <main class="scroll-track" id="scroll-track">
+    <div class="sticky-stage" id="sticky-stage">
+      <div class="celestial-rays">
+        <div class="ray-beam ray-beam-1"></div>
+        <div class="ray-beam ray-beam-2"></div>
+        <div class="ray-beam ray-beam-3"></div>
+      </div>
+
+      <div class="moon-layer" id="moon-layer">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="moonGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF9E6" stop-opacity="0.95" />
+              <stop offset="32%" stop-color="#F6E5BD" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#C5A059" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="moonBodyGrad" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FFFDF5" />
+              <stop offset="68%" stop-color="#F3E4C3" />
+              <stop offset="100%" stop-color="#D9C395" />
+            </radialGradient>
+          </defs>
+          <circle cx="70" cy="70" r="66" fill="url(#moonGlowGrad)" />
+          <circle cx="70" cy="70" r="28" fill="url(#moonBodyGrad)" />
+          <circle cx="60" cy="62" r="4.5" fill="#D5BE90" opacity="0.35" />
+          <circle cx="79" cy="77" r="6" fill="#CEB584" opacity="0.28" />
+          <circle cx="74" cy="56" r="2.8" fill="#D5BE90" opacity="0.32" />
+        </svg>
+      </div>
+
+      <div class="angels-layer" id="angels-layer">
+        <svg class="angel-svg angel-left" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="angelWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF6" />
+              <stop offset="65%" stop-color="#E8D8B5" />
+              <stop offset="100%" stop-color="#B99756" />
+            </linearGradient>
+            <linearGradient id="angelRobeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FAF3E2" />
+              <stop offset="100%" stop-color="#D3BA87" />
+            </linearGradient>
+          </defs>
+          <g class="angel-wing-back">
+            <path d="M52 38 C32 14 14 14 8 28 C16 32 24 38 36 46 Z" fill="url(#angelWingGrad)" opacity="0.78" />
+          </g>
+          <path d="M46 42 Q26 56 14 68 Q34 74 52 62 Q62 54 64 42 Z" fill="url(#angelRobeGrad)" />
+          <path d="M22 64 Q36 66 52 58" fill="none" stroke="#C5A059" stroke-width="1" opacity="0.65" />
+          <circle cx="66" cy="36" r="7" fill="#F3D1B8" />
+          <path d="M59 33 Q64 25 71 31 Q65 34 59 33 Z" fill="#C5A059" />
+          <ellipse cx="66" cy="25" rx="7.5" ry="2.2" fill="none" stroke="#FFEBB8" stroke-width="1.5" />
+          <path d="M66 41 L82 36" stroke="#FAF3E2" stroke-width="3.5" stroke-linecap="round" />
+          <polygon points="82,36 96,31 96,41" fill="#E8CF96" />
+          <circle cx="98" cy="36" r="2.2" fill="#FFF7DC" />
+          <g class="angel-wing-front">
+            <path d="M52 40 C34 8 10 4 4 20 C14 25 26 33 42 46 Z" fill="url(#angelWingGrad)" />
+            <path d="M12 18 Q28 24 42 40" fill="none" stroke="#C5A059" stroke-width="0.8" opacity="0.55" />
+          </g>
+        </svg>
+
+        <svg class="angel-svg angel-right" viewBox="0 0 110 95" xmlns="http://www.w3.org/2000/svg">
+          <g class="angel-wing-back">
+            <path d="M58 38 C78 14 96 14 102 28 C94 32 86 38 74 46 Z" fill="url(#angelWingGrad)" opacity="0.78" />
+          </g>
+          <path d="M64 42 Q84 56 96 68 Q76 74 58 62 Q48 54 46 42 Z" fill="url(#angelRobeGrad)" />
+          <circle cx="44" cy="36" r="7" fill="#F3D1B8" />
+          <path d="M51 33 Q46 25 39 31 Q45 34 51 33 Z" fill="#B98A48" />
+          <ellipse cx="44" cy="25" rx="7.5" ry="2.2" fill="none" stroke="#FFEBB8" stroke-width="1.5" />
+          <path d="M44 41 L28 45" stroke="#FAF3E2" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="26" cy="46" r="3" fill="#FFF4CC" />
+          <path d="M26 39 L27.5 44.5 L33 46 L27.5 47.5 L26 53 L24.5 47.5 L19 46 L24.5 44.5 Z" fill="#FFEBB8" />
+          <g class="angel-wing-front">
+            <path d="M58 40 C76 8 100 4 106 20 C96 25 84 33 68 46 Z" fill="url(#angelWingGrad)" />
+            <path d="M98 18 Q82 24 68 40" fill="none" stroke="#C5A059" stroke-width="0.8" opacity="0.55" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="clouds-layer">
+        <svg class="cloud-band cloud-band-1" viewBox="0 0 460 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cloudBodyA" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#DCE4EE" stop-opacity="0.28" />
+              <stop offset="55%" stop-color="#6B8299" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#192B3A" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="cloudRimGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F7F3EB" stop-opacity="0.04" />
+              <stop offset="50%" stop-color="#F6E5BD" stop-opacity="0.26" />
+              <stop offset="100%" stop-color="#F7F3EB" stop-opacity="0.04" />
+            </linearGradient>
+          </defs>
+          <path d="M36 92 C18 92 14 74 34 68 C42 46 72 40 94 52 C110 24 156 18 186 38 C206 14 262 12 288 38 C318 28 358 40 370 62 C398 58 424 72 414 92 Z" fill="url(#cloudBodyA)" />
+          <path d="M44 76 C52 54 78 48 98 58 C114 32 154 26 184 44 C206 20 256 20 282 44 C312 34 348 44 360 66" fill="none" stroke="url(#cloudRimGold)" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="210" cy="84" rx="150" ry="18" fill="rgba(12, 24, 36, 0.22)" />
+        </svg>
+
+        <svg class="cloud-band cloud-band-2" viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M28 84 C12 84 10 68 30 62 C44 40 78 36 102 48 C122 22 174 20 202 42 C232 24 282 30 302 54 C332 48 364 60 356 84 Z" fill="url(#cloudBodyA)" />
+          <path d="M38 68 C52 46 82 42 106 52 C126 28 172 26 198 46 C228 30 274 36 294 58" fill="none" stroke="url(#cloudRimGold)" stroke-width="3.5" stroke-linecap="round" />
+          <ellipse cx="188" cy="78" rx="135" ry="15" fill="rgba(12, 24, 36, 0.18)" />
+        </svg>
+
+        <svg class="cloud-band cloud-band-3" viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 94 C18 94 14 76 38 70 C54 44 94 38 122 52 C146 22 204 18 238 42 C270 18 328 24 354 52 C390 46 432 62 422 94 Z" fill="url(#cloudBodyA)" />
+          <path d="M48 76 C64 52 100 46 126 58 C150 28 202 24 234 46 C266 24 322 30 346 56" fill="none" stroke="url(#cloudRimGold)" stroke-width="4" stroke-linecap="round" />
+        </svg>
+
+        <svg class="cloud-band cloud-band-4" viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 78 C10 78 10 64 28 58 C42 38 76 34 98 46 C122 22 174 22 198 44 C228 30 272 38 286 58 C314 54 340 66 332 78 Z" fill="url(#cloudBodyA)" />
+          <path d="M36 62 C50 42 80 38 102 48 C124 26 172 26 196 46" fill="none" stroke="url(#cloudRimGold)" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <div class="grain-overlay"></div>
+      <div class="editorial-frame"></div>
+      <canvas id="sky-canvas"></canvas>
+
+      <header class="hud-top">
+        <div class="container text-center">
+          <span class="chapter-badge" id="chapter-label">I · El Árbol de Navidad</span>
+          <div class="progress-rail">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="cross-3d-stage" id="cross-3d-stage">
+        <div class="cross-3d-rig" id="cross-3d-rig">
+          <div class="cross-3d-halo"></div>
+
+          <div class="beam-v">
+            <div class="wood-face face-front"></div>
+            <div class="wood-face face-back"></div>
+            <div class="wood-face face-left"></div>
+            <div class="wood-face face-right"></div>
+            <div class="wood-face face-top"></div>
+            <div class="wood-face face-bottom"></div>
+          </div>
+
+          <div class="beam-h">
+            <div class="wood-face face-front"></div>
+            <div class="wood-face face-back"></div>
+            <div class="wood-face face-top"></div>
+            <div class="wood-face face-bottom"></div>
+            <div class="wood-face face-left"></div>
+            <div class="wood-face face-right"></div>
+          </div>
+
+          <div class="corpus-relief">
+            <svg class="corpus-svg" viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="sculptSkin" x1="20%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#F2DFBE" />
+                  <stop offset="50%" stop-color="#D4B27D" />
+                  <stop offset="100%" stop-color="#9A7443" />
+                </linearGradient>
+                <linearGradient id="sculptCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7F1E3" />
+                  <stop offset="55%" stop-color="#D6C4A3" />
+                  <stop offset="100%" stop-color="#9C845C" />
+                </linearGradient>
+                <radialGradient id="headNimbus" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.72" />
+                  <stop offset="65%" stop-color="#E8CF96" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#C5A059" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="120" cy="64" r="30" fill="url(#headNimbus)" />
+
+              <path d="M24 91 Q66 86 108 98 L108 112 Q66 100 24 97 Z" fill="url(#sculptSkin)" />
+              <path d="M216 91 Q174 86 132 98 L132 112 Q174 100 216 97 Z" fill="url(#sculptSkin)" />
+              <circle cx="24" cy="94" r="4.5" fill="#E6CFAA" />
+              <circle cx="216" cy="94" r="4.5" fill="#E6CFAA" />
+
+              <path d="M107 94 C106 122 108 152 111 174 L129 174 C132 152 134 122 133 94 Z" fill="url(#sculptSkin)" />
+              <path d="M111 114 Q120 120 129 114" fill="none" stroke="#8C6639" stroke-width="1.3" opacity="0.55" />
+              <line x1="120" y1="100" x2="120" y2="128" stroke="#8C6639" stroke-width="1" opacity="0.35" />
+
+              <path d="M106 168 Q120 176 134 168 L137 196 Q128 206 118 198 L105 204 Z" fill="url(#sculptCloth)" />
+              <path d="M112 174 Q122 184 132 174" fill="none" stroke="#8D734C" stroke-width="1.2" opacity="0.6" />
+
+              <path d="M112 197 L115 262 L123 262 L121 198 Z" fill="url(#sculptSkin)" />
+              <path d="M128 196 L124 262 L117 262 L121 198 Z" fill="url(#sculptSkin)" />
+              <path d="M115 260 Q120 272 124 268 L124 258 Z" fill="#C49E68" />
+
+              <path d="M112 76 L128 76 L126 96 L114 96 Z" fill="url(#sculptSkin)" />
+              <path d="M111 54 C108 64 110 79 115 84 C119 88 125 87 128 82 C132 76 132 62 129 54 Z" fill="#5A3622" />
+              <ellipse cx="121" cy="67" rx="9" ry="11.5" transform="rotate(-10 121 67)" fill="url(#sculptSkin)" />
+              <path d="M116 74 Q121 82 127 74 L125 81 Q121 84 117 81 Z" fill="#633D26" />
+              <ellipse cx="120" cy="57" rx="10" ry="3.2" transform="rotate(-8 120 57)" fill="none" stroke="#6E462A" stroke-width="2.2" />
+
+              <circle cx="25" cy="94" r="1.4" fill="#3B2313" />
+              <circle cx="215" cy="94" r="1.4" fill="#3B2313" />
+              <circle cx="120" cy="264" r="1.5" fill="#3B2313" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="feliz-3d-stage" id="feliz-3d-stage">
+          <div class="feliz-3d-word" data-text="Feliz Navidad">Feliz Navidad</div>
+        </div>
+      </div>
+
+      <section class="scene-world">
+        <div class="distant-hills" id="distant-hills">
+          <svg viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 170 Q240 82 520 142 T1040 108 T1440 148 L1440 280 L0 280 Z" fill="#10242B" />
+            <g fill="#0B1B1F" opacity="0.9">
+              <polygon points="48,175 66,108 84,175" />
+              <polygon points="78,180 94,122 110,180" />
+              <polygon points="180,154 198,90 216,154" />
+              <polygon points="295,138 313,76 331,138" />
+              <polygon points="425,160 443,100 461,160" />
+              <polygon points="560,156 578,92 596,156" />
+              <polygon points="845,148 864,86 883,148" />
+              <polygon points="975,136 994,76 1013,136" />
+              <polygon points="1115,128 1135,66 1155,128" />
+              <polygon points="1240,148 1258,86 1276,148" />
+              <polygon points="1365,162 1383,104 1401,162" />
+            </g>
+
+            <path d="M0 198 Q380 128 760 178 T1440 158 L1440 280 L0 280 Z" fill="#173135" opacity="0.92" />
+            <g fill="#0E2424" opacity="0.94">
+              <polygon points="18,214 36,152 54,214" />
+              <polygon points="142,194 160,136 178,194" />
+              <polygon points="510,192 528,136 546,192" />
+              <polygon points="622,194 640,142 658,194" />
+              <polygon points="798,194 816,138 834,194" />
+              <polygon points="928,186 946,128 964,186" />
+              <polygon points="1175,188 1193,130 1211,188" />
+              <polygon points="1405,196 1423,138 1441,196" />
+            </g>
+
+            <g transform="translate(88, 126)">
+              <rect x="0" y="18" width="54" height="38" fill="#1C2A24" />
+              <polygon points="-6,19 27,0 60,19" fill="#F2EBE0" />
+              <rect x="11" y="29" width="11" height="12" fill="#F2B85C" />
+              <rect x="32" y="29" width="11" height="12" fill="#F2B85C" />
+              <circle cx="-6" cy="56" r="3" fill="#8B1E24" /><line x1="-6" y1="56" x2="-6" y2="66" stroke="#181210" stroke-width="2" />
+            </g>
+
+            <g transform="translate(226, 118)">
+              <rect x="0" y="16" width="48" height="34" fill="#251C19" />
+              <polygon points="-5,17 24,0 53,17" fill="#ECE4D4" />
+              <rect x="9" y="26" width="9" height="10" fill="#F2B85C" />
+              <rect x="29" y="26" width="9" height="10" fill="#F2B85C" />
+              <circle cx="54" cy="50" r="2.8" fill="#173D2D" /><line x1="54" y1="50" x2="54" y2="59" stroke="#181210" stroke-width="1.8" />
+            </g>
+
+            <g transform="translate(348, 124)">
+              <rect x="0" y="18" width="56" height="40" fill="#1B2822" />
+              <polygon points="-6,19 28,0 62,19" fill="#F7F3EB" />
+              <rect x="10" y="30" width="11" height="12" fill="#F2B85C" />
+              <rect x="34" y="30" width="11" height="12" fill="#F2B85C" />
+              <rect x="23" y="36" width="9" height="22" fill="#4A171A" />
+              <circle cx="14" cy="60" r="3" fill="#C5A059" /><line x1="14" y1="60" x2="14" y2="70" stroke="#181210" stroke-width="2" />
+            </g>
+
+            <g transform="translate(474, 132)">
+              <rect x="0" y="16" width="44" height="32" fill="#221E1C" />
+              <polygon points="-5,17 22,0 49,17" fill="#ECE4D4" />
+              <rect x="9" y="25" width="9" height="10" fill="#F2B85C" />
+              <rect x="26" y="25" width="9" height="10" fill="#F2B85C" />
+              <circle cx="38" cy="52" r="2.6" fill="#8B1E24" /><line x1="38" y1="52" x2="38" y2="60" stroke="#181210" stroke-width="1.8" />
+            </g>
+
+            <g transform="translate(886, 122)">
+              <rect x="0" y="18" width="54" height="38" fill="#1D2A24" />
+              <polygon points="-6,19 27,0 60,19" fill="#F2EBE0" />
+              <rect x="10" y="29" width="11" height="12" fill="#F2B85C" />
+              <rect x="33" y="29" width="11" height="12" fill="#F2B85C" />
+              <circle cx="-4" cy="58" r="2.8" fill="#C5A059" /><line x1="-4" y1="58" x2="-4" y2="67" stroke="#181210" stroke-width="2" />
+            </g>
+
+            <g transform="translate(1018, 114)">
+              <rect x="0" y="18" width="58" height="40" fill="#271E1B" />
+              <polygon points="-6,19 29,0 64,19" fill="#F7F3EB" />
+              <rect x="11" y="30" width="11" height="13" fill="#F2B85C" />
+              <rect x="36" y="30" width="11" height="13" fill="#F2B85C" />
+              <circle cx="18" cy="60" r="3" fill="#8B1E24" /><line x1="18" y1="60" x2="18" y2="70" stroke="#181210" stroke-width="2" />
+              <circle cx="28" cy="62" r="2.5" fill="#173D2D" /><line x1="28" y1="62" x2="28" y2="70" stroke="#181210" stroke-width="1.8" />
+            </g>
+
+            <g transform="translate(1152, 120)">
+              <rect x="0" y="16" width="50" height="36" fill="#192621" />
+              <polygon points="-5,17 25,0 55,17" fill="#ECE4D4" />
+              <rect x="10" y="27" width="10" height="11" fill="#F2B85C" />
+              <rect x="30" y="27" width="10" height="11" fill="#F2B85C" />
+              <circle cx="8" cy="54" r="2.8" fill="#173D2D" /><line x1="8" y1="54" x2="8" y2="63" stroke="#181210" stroke-width="1.8" />
+            </g>
+
+            <g transform="translate(1284, 130)">
+              <rect x="0" y="18" width="52" height="36" fill="#231D1A" />
+              <polygon points="-6,19 26,0 58,19" fill="#F7F3EB" />
+              <rect x="10" y="28" width="10" height="11" fill="#F2B85C" />
+              <rect x="32" y="28" width="10" height="11" fill="#F2B85C" />
+              <circle cx="44" cy="56" r="2.8" fill="#8B1E24" /><line x1="44" y1="56" x2="44" y2="65" stroke="#181210" stroke-width="1.8" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="village-life" id="village-life">
+          <div class="walker walker-a">
+            <svg viewBox="0 0 46 68" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="23" cy="64" rx="11" ry="3" fill="rgba(7,18,13,0.28)" />
+              <line class="leg-l" x1="19" y1="44" x2="17" y2="62" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+              <line class="leg-r" x1="27" y1="44" x2="29" y2="62" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+              <path d="M14 24 L32 24 L35 46 L11 46 Z" fill="#63151B" />
+              <rect x="16" y="21" width="14" height="4.5" rx="2" fill="#E8CF96" />
+              <circle cx="23" cy="14" r="6.5" fill="#EAC1A6" />
+              <path d="M16 12 Q23 4 30 12 Z" fill="#173D2D" />
+            </svg>
+          </div>
+
+          <div class="walker walker-b">
+            <svg viewBox="0 0 46 68" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="23" cy="64" rx="11" ry="3" fill="rgba(7,18,13,0.28)" />
+              <line class="leg-l" x1="19" y1="44" x2="17" y2="62" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+              <line class="leg-r" x1="27" y1="44" x2="29" y2="62" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+              <path d="M13 24 L33 24 L35 47 L11 47 Z" fill="#173E2E" />
+              <rect x="16" y="21" width="14" height="4.5" rx="2" fill="#8B1E24" />
+              <circle cx="23" cy="14" r="6.5" fill="#E2B59A" />
+              <path d="M16 11 Q23 3 30 11 Z" fill="#8B1E24" />
+            </svg>
+          </div>
+
+          <div class="swing-wrap" id="swing-wrap">
+            <svg viewBox="0 0 110 130" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="52" cy="122" rx="34" ry="5" fill="rgba(7,18,13,0.28)" />
+              <path d="M18 122 L20 26 Q21 16 32 16 L88 18" fill="none" stroke="#3B2518" stroke-width="7" stroke-linecap="round" />
+              <path d="M22 14 Q56 10 90 17" fill="none" stroke="#F7F3EB" stroke-width="4" stroke-linecap="round" />
+              <g class="swing-pendulum">
+                <line x1="48" y1="17" x2="46" y2="90" stroke="#C5A059" stroke-width="1.6" />
+                <line x1="72" y1="17" x2="74" y2="90" stroke="#C5A059" stroke-width="1.6" />
+                <rect x="42" y="88" width="36" height="5" rx="2" fill="#5D3722" />
+                <path d="M51 64 L69 64 L71 88 L49 88 Z" fill="#8B1E24" />
+                <circle cx="60" cy="56" r="6" fill="#F1C9AE" />
+                <path d="M54 54 Q60 47 66 54 Z" fill="#F7F3EB" />
+                <line x1="53" y1="88" x2="50" y2="100" stroke="#1E1512" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="67" y1="88" x2="70" y2="100" stroke="#1E1512" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="bonfire-wrap" id="bonfire-wrap">
+            <svg viewBox="0 0 155 110" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="fireHaloGrad" cx="50%" cy="60%" r="50%">
+                  <stop offset="0%" stop-color="#FFCA63" stop-opacity="0.7" />
+                  <stop offset="50%" stop-color="#E67E22" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#C0392B" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="78" cy="76" r="46" fill="url(#fireHaloGrad)" class="fire-halo-pulse" />
+              <ellipse cx="78" cy="98" rx="22" ry="5" fill="rgba(7,18,13,0.34)" />
+
+              <g>
+                <ellipse cx="32" cy="97" rx="11" ry="3.5" fill="rgba(7,18,13,0.28)" />
+                <line x1="28" y1="74" x2="26" y2="96" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+                <line x1="36" y1="74" x2="38" y2="96" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+                <path d="M22 46 L42 46 L44 76 L20 76 Z" fill="#17402F" />
+                <circle cx="32" cy="36" r="6.5" fill="#F1C9AE" />
+                <path d="M25 34 Q32 26 39 34 Z" fill="#8B1E24" />
+                <path class="warm-hands" d="M39 54 L56 62" stroke="#17402F" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="57" cy="62" r="2.6" fill="#F1C9AE" />
+              </g>
+
+              <g>
+                <ellipse cx="124" cy="97" rx="11" ry="3.5" fill="rgba(7,18,13,0.28)" />
+                <line x1="120" y1="74" x2="118" y2="96" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+                <line x1="128" y1="74" x2="130" y2="96" stroke="#1B1412" stroke-width="4" stroke-linecap="round" />
+                <path d="M114 48 L134 48 L136 76 L112 76 Z" fill="#8B1E24" />
+                <circle cx="124" cy="38" r="6.5" fill="#ECC0A4" />
+                <path d="M117 36 Q124 28 131 36 Z" fill="#F7F3EB" />
+                <path class="warm-hands" d="M117 55 L100 63" stroke="#8B1E24" stroke-width="4.5" stroke-linecap="round" />
+                <circle cx="99" cy="63" r="2.6" fill="#ECC0A4" />
+              </g>
+
+              <g>
+                <rect x="64" y="88" width="28" height="6" rx="2" transform="rotate(-14 78 91)" fill="#4A2B18" />
+                <rect x="64" y="88" width="28" height="6" rx="2" transform="rotate(14 78 91)" fill="#382012" />
+                <circle cx="70" cy="94" r="3.5" fill="#2A2624" />
+                <circle cx="78" cy="95" r="3.8" fill="#332E2B" />
+                <circle cx="86" cy="94" r="3.5" fill="#2A2624" />
+
+                <path class="flame-outer" d="M78 52 C68 68 65 82 78 89 C91 82 88 68 78 52 Z" fill="#E66424" />
+                <path class="flame-mid" d="M78 60 C71 72 70 83 78 89 C86 83 85 72 78 60 Z" fill="#F5A623" />
+                <path class="flame-core" d="M78 70 C74 78 74 85 78 89 C82 85 82 78 78 70 Z" fill="#FFF2B2" />
+                <circle class="spark-rise spark-1" cx="74" cy="60" r="1.5" fill="#FFD97D" />
+                <circle class="spark-rise spark-2" cx="82" cy="56" r="1.3" fill="#FFE6A3" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="children-play-group">
+            <svg viewBox="0 0 130 78" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(52, 24)">
+                <ellipse cx="14" cy="48" rx="14" ry="3.5" fill="rgba(7,18,13,0.24)" />
+                <circle cx="14" cy="36" r="12" fill="#F7F3EB" stroke="#D5CCB8" stroke-width="1" />
+                <circle cx="14" cy="21" r="8.5" fill="#F7F3EB" stroke="#D5CCB8" stroke-width="1" />
+                <circle cx="14" cy="10" r="6" fill="#F7F3EB" stroke="#D5CCB8" stroke-width="1" />
+                <rect x="8" y="2" width="12" height="3" fill="#1A1513" />
+                <rect x="10" y="-4" width="8" height="6" fill="#1A1513" />
+                <rect x="8" y="14" width="12" height="3" rx="1.5" fill="#8B1E24" />
+                <polygon points="14,10 19,11.5 14,12.5" fill="#D97A34" />
+              </g>
+
+              <g class="kid-play-1" transform="translate(8, 22)">
+                <ellipse cx="16" cy="49" rx="9" ry="3" fill="rgba(7,18,13,0.26)" />
+                <line x1="12" y1="36" x2="10" y2="48" stroke="#1E1613" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="20" y1="36" x2="22" y2="48" stroke="#1E1613" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M9 21 L23 21 L25 37 L7 37 Z" fill="#8B1E24" />
+                <circle cx="16" cy="14" r="5.5" fill="#F1C9AE" />
+                <path d="M10 12 Q16 5 22 12 Z" fill="#F7F3EB" />
+                <line x1="22" y1="24" x2="31" y2="17" stroke="#75171C" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <g class="kid-play-2" transform="translate(88, 22)">
+                <ellipse cx="16" cy="49" rx="9" ry="3" fill="rgba(7,18,13,0.26)" />
+                <line x1="12" y1="36" x2="10" y2="48" stroke="#1E1613" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="20" y1="36" x2="22" y2="48" stroke="#1E1613" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M9 21 L23 21 L25 37 L7 37 Z" fill="#17402F" />
+                <circle cx="16" cy="14" r="5.5" fill="#ECC0A4" />
+                <path d="M10 12 Q16 5 22 12 Z" fill="#C5A059" />
+                <line x1="10" y1="24" x2="1" y2="17" stroke="#123224" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <circle class="snowball-toss" cx="44" cy="30" r="3" fill="#F7F3EB" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="house-layer house-left" id="house-left">
+          <svg class="house-svg" viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="windowGlow" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#FFE7AD" />
+                <stop offset="58%" stop-color="#F2B85C" />
+                <stop offset="100%" stop-color="#C47429" />
+              </radialGradient>
+              <radialGradient id="windowHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F4C26B" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#F4C26B" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="houseWall" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#22312B" />
+                <stop offset="100%" stop-color="#141F1B" />
+              </linearGradient>
+            </defs>
+
+            <g opacity="0.9">
+              <circle class="chimney-smoke" cx="272" cy="48" r="9" fill="#DDE3E6" />
+              <circle class="chimney-smoke chimney-smoke-2" cx="278" cy="42" r="12" fill="#E6EAEB" />
+              <circle class="chimney-smoke chimney-smoke-3" cx="274" cy="46" r="10" fill="#D4DCE0" />
+            </g>
+
+            <rect x="256" y="54" width="28" height="58" rx="2" fill="#3D2621" stroke="#241613" stroke-width="1.2" />
+            <rect x="252" y="52" width="36" height="9" rx="3" fill="#F7F3EB" />
+
+            <rect x="52" y="138" width="268" height="122" rx="3" fill="url(#houseWall)" stroke="#0E1714" stroke-width="1.2" />
+            <rect x="190" y="148" width="130" height="112" fill="#192520" />
+
+            <path d="M36 144 L144 64 L252 144 Z" fill="#1B2723" stroke="#0C1311" stroke-width="1.2" />
+            <path d="M180 144 L258 84 L336 144 Z" fill="#16211D" stroke="#0C1311" stroke-width="1.2" />
+
+            <path d="M30 145 L144 58 L256 145 L245 152 L144 74 L41 152 Z" fill="#F7F3EB" />
+            <path d="M174 145 L258 78 L342 145 L332 151 L258 91 L184 151 Z" fill="#ECE4D4" />
+
+            <circle cx="144" cy="108" r="14" fill="url(#windowGlow)" class="window-flicker" />
+            <circle cx="144" cy="108" r="14" fill="none" stroke="#362218" stroke-width="2.2" />
+            <line x1="144" y1="94" x2="144" y2="122" stroke="#362218" stroke-width="1.5" />
+            <line x1="130" y1="108" x2="158" y2="108" stroke="#362218" stroke-width="1.5" />
+
+            <g class="window-flicker">
+              <circle cx="96" cy="186" r="46" fill="url(#windowHalo)" />
+              <rect x="74" y="164" width="44" height="48" rx="3" fill="url(#windowGlow)" stroke="#382419" stroke-width="2.5" />
+              <line x1="96" y1="164" x2="96" y2="212" stroke="#382419" stroke-width="2" />
+              <line x1="74" y1="188" x2="118" y2="188" stroke="#382419" stroke-width="2" />
+              <rect x="70" y="210" width="52" height="6" rx="2" fill="#F7F3EB" />
+            </g>
+
+            <rect x="148" y="172" width="42" height="86" rx="3" fill="#4A171A" stroke="#2D0E10" stroke-width="1.5" />
+            <circle cx="169" cy="196" r="10" fill="none" stroke="#1E4B37" stroke-width="4" />
+            <circle cx="169" cy="196" r="10" fill="none" stroke="#C5A059" stroke-width="1" stroke-dasharray="2 4" />
+            <circle cx="182" cy="218" r="2.2" fill="#C5A059" />
+
+            <g class="window-flicker">
+              <circle cx="242" cy="186" r="44" fill="url(#windowHalo)" />
+              <rect x="220" y="164" width="44" height="46" rx="3" fill="url(#windowGlow)" stroke="#382419" stroke-width="2.5" />
+              <line x1="242" y1="164" x2="242" y2="210" stroke="#382419" stroke-width="2" />
+              <line x1="220" y1="187" x2="264" y2="187" stroke="#382419" stroke-width="2" />
+              <rect x="216" y="208" width="52" height="6" rx="2" fill="#F7F3EB" />
+            </g>
+
+            <g transform="translate(106, 224)">
+              <circle cx="10" cy="8" r="5" fill="#F1C9AE" />
+              <path d="M5 7 Q10 1 15 7 Z" fill="#8B1E24" />
+              <path d="M4 13 L16 13 L17 28 L3 28 Z" fill="#8B1E24" />
+              <line x1="7" y1="28" x2="6" y2="38" stroke="#1A1412" stroke-width="3" />
+              <line x1="13" y1="28" x2="14" y2="38" stroke="#1A1412" stroke-width="3" />
+            </g>
+            <g transform="translate(262, 228)">
+              <circle cx="8" cy="7" r="4.5" fill="#ECC0A4" />
+              <path d="M4 6 Q8 1 12 6 Z" fill="#173D2D" />
+              <path d="M3 12 L13 12 L14 25 L2 25 Z" fill="#173D2D" />
+              <line x1="6" y1="25" x2="5" y2="34" stroke="#1A1412" stroke-width="2.6" />
+              <line x1="10" y1="25" x2="11" y2="34" stroke="#1A1412" stroke-width="2.6" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="house-layer house-right" id="house-right">
+          <svg class="house-svg" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+            <g opacity="0.88">
+              <circle class="chimney-smoke" cx="84" cy="48" r="8" fill="#DDE3E6" />
+              <circle class="chimney-smoke chimney-smoke-2" cx="90" cy="42" r="10" fill="#E6EAEB" />
+            </g>
+
+            <rect x="72" y="54" width="24" height="52" rx="2" fill="#3D2621" stroke="#241613" stroke-width="1.2" />
+            <rect x="68" y="52" width="32" height="8" rx="3" fill="#F7F3EB" />
+
+            <rect x="52" y="128" width="212" height="114" rx="3" fill="#2A201D" stroke="#140E0C" stroke-width="1.2" />
+            <polygon points="36,132 158,46 280,132" fill="#1F2B26" stroke="#0E1512" stroke-width="1.2" />
+            <path d="M28 133 L158 38 L288 133 L276 141 L158 55 L40 141 Z" fill="#F7F3EB" />
+
+            <g class="window-flicker">
+              <circle cx="158" cy="96" r="24" fill="url(#windowHalo)" />
+              <rect x="144" y="80" width="28" height="30" rx="14" fill="url(#windowGlow)" stroke="#382419" stroke-width="2" />
+              <line x1="158" y1="80" x2="158" y2="110" stroke="#382419" stroke-width="1.5" />
+              <line x1="144" y1="96" x2="172" y2="96" stroke="#382419" stroke-width="1.5" />
+            </g>
+
+            <g class="window-flicker">
+              <circle cx="100" cy="176" r="38" fill="url(#windowHalo)" />
+              <rect x="80" y="156" width="40" height="42" rx="3" fill="url(#windowGlow)" stroke="#382419" stroke-width="2.2" />
+              <line x1="100" y1="156" x2="100" y2="198" stroke="#382419" stroke-width="1.8" />
+              <line x1="80" y1="177" x2="120" y2="177" stroke="#382419" stroke-width="1.8" />
+              <rect x="76" y="196" width="48" height="5" rx="2" fill="#F7F3EB" />
+            </g>
+
+            <g class="window-flicker">
+              <circle cx="216" cy="176" r="38" fill="url(#windowHalo)" />
+              <rect x="196" y="156" width="40" height="42" rx="3" fill="url(#windowGlow)" stroke="#382419" stroke-width="2.2" />
+              <line x1="216" y1="156" x2="216" y2="198" stroke="#382419" stroke-width="1.8" />
+              <line x1="196" y1="177" x2="236" y2="177" stroke="#382419" stroke-width="1.8" />
+              <rect x="192" y="196" width="48" height="5" rx="2" fill="#F7F3EB" />
+            </g>
+
+            <rect x="142" y="166" width="32" height="74" rx="2" fill="#173D2D" stroke="#0C2118" stroke-width="1.5" />
+            <circle cx="158" cy="188" r="8" fill="none" stroke="#C5A059" stroke-width="2" />
+
+            <g transform="translate(86, 208)">
+              <circle cx="10" cy="8" r="5" fill="#F1C9AE" />
+              <path d="M5 7 Q10 1 15 7 Z" fill="#C5A059" />
+              <path d="M4 13 L16 13 L17 27 L3 27 Z" fill="#63151B" />
+              <line x1="7" y1="27" x2="6" y2="36" stroke="#1A1412" stroke-width="2.8" />
+              <line x1="13" y1="27" x2="14" y2="36" stroke="#1A1412" stroke-width="2.8" />
+            </g>
+            <g transform="translate(198, 212)">
+              <circle cx="8" cy="7" r="4.5" fill="#ECC0A4" />
+              <path d="M4 6 Q8 1 12 6 Z" fill="#8B1E24" />
+              <path d="M3 12 L13 12 L14 24 L2 24 Z" fill="#173D2D" />
+              <line x1="6" y1="24" x2="5" y2="33" stroke="#1A1412" stroke-width="2.5" />
+              <line x1="10" y1="24" x2="11" y2="33" stroke="#1A1412" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="tree-layer" id="tree-layer">
+          <div class="tree-halo" id="tree-halo"></div>
+          <div class="tree-3d-wrap" id="tree-3d-wrap">
+            <svg class="tree-svg" viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="goldBallGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#F6E5BD" />
+                  <stop offset="48%" stop-color="#C5A059" />
+                  <stop offset="100%" stop-color="#7F5F26" />
+                </radialGradient>
+                <radialGradient id="crimsonBallGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#CE4950" />
+                  <stop offset="50%" stop-color="#8B1E24" />
+                  <stop offset="100%" stop-color="#4D0D11" />
+                </radialGradient>
+                <radialGradient id="warmLightGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.98" />
+                  <stop offset="45%" stop-color="#F0C778" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#C5A059" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#22140D" />
+                  <stop offset="45%" stop-color="#533322" />
+                  <stop offset="100%" stop-color="#1E100A" />
+                </linearGradient>
+                <linearGradient id="boughBack3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0C261B" />
+                  <stop offset="100%" stop-color="#05140E" />
+                </linearGradient>
+                <linearGradient id="boughDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1E523A" />
+                  <stop offset="52%" stop-color="#123626" />
+                  <stop offset="100%" stop-color="#081C13" />
+                </linearGradient>
+                <linearGradient id="boughLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2D6E51" />
+                  <stop offset="100%" stop-color="#123526" />
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="180" cy="416" rx="135" ry="15" fill="rgba(5, 14, 10, 0.36)" />
+              <ellipse cx="180" cy="409" rx="82" ry="12" fill="#8B1E24" />
+              <ellipse cx="180" cy="409" rx="82" ry="12" fill="none" stroke="#C5A059" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <rect x="165" y="352" width="30" height="58" rx="3" fill="url(#trunkGrad)" />
+              <line x1="175" y1="360" x2="175" y2="404" stroke="#6E4630" stroke-width="1.2" opacity="0.55" />
+
+              <path d="M180 226 L44 366 Q180 390 316 366 Z" fill="url(#boughBack3D)" />
+              <path d="M180 232 L54 364 Q180 384 306 364 Z" fill="url(#boughDark)" stroke="#0A1D14" stroke-width="1" />
+              <path d="M180 232 L92 365 Q180 378 242 365 Z" fill="url(#boughLight)" opacity="0.55" />
+              <path d="M62 361 Q180 380 298 361" fill="none" stroke="#C5A059" stroke-width="0.9" opacity="0.28" />
+
+              <path d="M180 172 L64 296 Q180 318 296 296 Z" fill="url(#boughBack3D)" />
+              <path d="M180 176 L72 294 Q180 312 288 294 Z" fill="url(#boughDark)" stroke="#0A1D14" stroke-width="1" />
+              <path d="M180 176 L104 295 Q180 307 238 295 Z" fill="url(#boughLight)" opacity="0.58" />
+              <path d="M78 292 Q180 309 282 292" fill="none" stroke="#C5A059" stroke-width="0.9" opacity="0.28" />
+
+              <path d="M180 120 L86 232 Q180 250 274 232 Z" fill="url(#boughBack3D)" />
+              <path d="M180 124 L94 230 Q180 246 266 230 Z" fill="url(#boughDark)" stroke="#0A1D14" stroke-width="1" />
+              <path d="M180 124 L118 231 Q180 242 228 231 Z" fill="url(#boughLight)" opacity="0.6" />
+              <path d="M100 228 Q180 243 260 228" fill="none" stroke="#C5A059" stroke-width="0.9" opacity="0.28" />
+
+              <path d="M180 74 L110 170 Q180 186 250 170 Z" fill="url(#boughBack3D)" />
+              <path d="M180 78 L118 168 Q180 182 242 168 Z" fill="url(#boughDark)" stroke="#0A1D14" stroke-width="1" />
+              <path d="M180 78 L136 169 Q180 178 214 169 Z" fill="url(#boughLight)" opacity="0.62" />
+
+              <path d="M180 42 L144 112 Q180 121 216 112 Z" fill="url(#boughLight)" stroke="#0A1D14" stroke-width="1" />
+
+              <g id="garlands-group">
+                <path class="garland-wire" data-garland="0" d="M148 106 Q180 122 212 106" />
+                <path class="garland-wire" data-garland="1" d="M122 158 Q180 184 238 158" />
+                <path class="garland-wire" data-garland="2" d="M98 220 Q180 250 262 220" />
+                <path class="garland-wire" data-garland="3" d="M76 286 Q180 322 284 286" />
+                <path class="garland-wire" data-garland="4" d="M60 352 Q180 388 300 352" />
+              </g>
+
+              <g id="lights-group">
+                <g class="tree-light" transform="translate(158,112)"><circle class="bulb-glow" r="12" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.1" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(180,115)"><circle class="bulb-glow" r="13" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.3" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(202,112)"><circle class="bulb-glow" r="12" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.1" fill="#FFF3CF" /></g>
+
+                <g class="tree-light" transform="translate(132,164)"><circle class="bulb-glow" r="13" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.2" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(162,172)"><circle class="bulb-glow" r="13" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.3" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(198,172)"><circle class="bulb-glow" r="13" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.3" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(228,164)"><circle class="bulb-glow" r="13" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.2" fill="#FFF3CF" /></g>
+
+                <g class="tree-light" transform="translate(110,226)"><circle class="bulb-glow" r="14" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.4" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(145,235)"><circle class="bulb-glow" r="14" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(180,238)"><circle class="bulb-glow" r="14" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(215,235)"><circle class="bulb-glow" r="14" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(250,226)"><circle class="bulb-glow" r="14" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.4" fill="#FFF3CF" /></g>
+
+                <g class="tree-light" transform="translate(90,293)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(132,304)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.6" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(180,308)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.7" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(228,304)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.6" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(270,293)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+
+                <g class="tree-light" transform="translate(76,359)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(128,370)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.6" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(180,374)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.7" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(232,370)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.6" fill="#FFF3CF" /></g>
+                <g class="tree-light" transform="translate(284,359)"><circle class="bulb-glow" r="15" fill="url(#warmLightGlow)" /><circle class="bulb-core bulb-twinkle" r="3.5" fill="#FFF3CF" /></g>
+              </g>
+
+              <g id="ornaments-group">
+                <g transform="translate(102, 336)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3" y="-2" width="6" height="4" rx="1" fill="#C5A059" /><circle cy="9" r="9.5" fill="url(#goldBallGrad)" /></g></g>
+                <g transform="translate(256, 338)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3" y="-2" width="6" height="4" rx="1" fill="#C5A059" /><circle cy="9" r="9.5" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(154, 344)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3" y="-2" width="6" height="4" rx="1" fill="#C5A059" /><circle cy="9" r="8.5" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(208, 344)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3" y="-2" width="6" height="4" rx="1" fill="#C5A059" /><circle cy="9" r="8.5" fill="url(#goldBallGrad)" /></g></g>
+
+                <g transform="translate(130, 314)"><g class="ornament"><line x1="0" y1="-6" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-4" y="0" width="8" height="4" rx="1" fill="#F7F3EB" /><path d="M-3 4 L3 4 L3 14 Q3 19 8 19 Q11 19 11 15 Q11 12 6 12 L3 12 Z" fill="#8B1E24" stroke="#C5A059" stroke-width="0.6" /></g></g>
+                <g transform="translate(226, 314)"><g class="ornament"><line x1="0" y1="-6" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-4" y="0" width="8" height="4" rx="1" fill="#F7F3EB" /><path d="M-3 4 L3 4 L3 14 Q3 19 8 19 Q11 19 11 15 Q11 12 6 12 L3 12 Z" fill="#17402F" stroke="#C5A059" stroke-width="0.6" /></g></g>
+                <g transform="translate(180, 322)"><g class="ornament"><rect x="-7" y="2" width="14" height="12" rx="1.5" fill="#F7F3EB" stroke="#C5A059" stroke-width="0.8" /><rect x="-1.5" y="2" width="3" height="12" fill="#8B1E24" /><rect x="-7" y="6.5" width="14" height="3" fill="#8B1E24" /></g></g>
+
+                <g transform="translate(114, 272)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.8" y="-2" width="5.6" height="3.8" rx="1" fill="#C5A059" /><circle cy="8.5" r="8.5" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(244, 272)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.8" y="-2" width="5.6" height="3.8" rx="1" fill="#C5A059" /><circle cy="8.5" r="8.5" fill="url(#goldBallGrad)" /></g></g>
+                <g transform="translate(180, 278)"><g class="ornament"><line x1="0" y1="-8" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.8" y="-2" width="5.6" height="3.8" rx="1" fill="#C5A059" /><circle cy="8.5" r="9" fill="url(#goldBallGrad)" /></g></g>
+                <g transform="translate(150, 254)"><g class="ornament"><line x1="0" y1="-5" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3.5" y="0" width="7" height="3.5" rx="1" fill="#F7F3EB" /><path d="M-2.5 3.5 L2.5 3.5 L2.5 12 Q2.5 16 7 16 Q9.5 16 9.5 13 Q9.5 10.5 5 10.5 L2.5 10.5 Z" fill="#8B1E24" /></g></g>
+                <g transform="translate(212, 254)"><g class="ornament"><rect x="-6" y="2" width="12" height="10" rx="1.5" fill="#C5A059" /><rect x="-1.2" y="2" width="2.4" height="10" fill="#8B1E24" /><rect x="-6" y="5.8" width="12" height="2.4" fill="#8B1E24" /></g></g>
+
+                <g transform="translate(132, 206)"><g class="ornament"><line x1="0" y1="-7" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.5" y="-2" width="5" height="3.5" rx="1" fill="#C5A059" /><circle cy="7.5" r="7.5" fill="url(#goldBallGrad)" /></g></g>
+                <g transform="translate(228, 206)"><g class="ornament"><line x1="0" y1="-7" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.5" y="-2" width="5" height="3.5" rx="1" fill="#C5A059" /><circle cy="7.5" r="7.5" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(180, 202)"><g class="ornament"><line x1="0" y1="-7" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.5" y="-2" width="5" height="3.5" rx="1" fill="#C5A059" /><circle cy="7.5" r="7.5" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(162, 184)"><g class="ornament"><line x1="0" y1="-5" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-3" y="0" width="6" height="3" rx="1" fill="#F7F3EB" /><path d="M-2 3 L2 3 L2 10 Q2 13.5 6 13.5 Q8 13.5 8 11 Q8 9 4 9 L2 9 Z" fill="#8B1E24" /></g></g>
+
+                <g transform="translate(152, 146)"><g class="ornament"><line x1="0" y1="-6" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.3" y="-2" width="4.6" height="3.2" rx="1" fill="#C5A059" /><circle cy="6.5" r="6.8" fill="url(#crimsonBallGrad)" /></g></g>
+                <g transform="translate(208, 146)"><g class="ornament"><line x1="0" y1="-6" x2="0" y2="0" stroke="#C5A059" stroke-width="1" /><rect x="-2.3" y="-2" width="4.6" height="3.2" rx="1" fill="#C5A059" /><circle cy="6.5" r="6.8" fill="url(#goldBallGrad)" /></g></g>
+              </g>
+
+              <g id="base-gifts-group">
+                <g transform="translate(88, 384)">
+                  <rect x="0" y="6" width="34" height="24" rx="2" fill="#8B1E24" stroke="#5A1014" stroke-width="0.8" />
+                  <rect x="-2" y="2" width="38" height="6" rx="1.5" fill="#A1242B" />
+                  <rect x="14" y="2" width="6" height="28" fill="#C5A059" />
+                  <path d="M17 2 C11 -5 5 0 17 2 C29 0 23 -5 17 2 Z" fill="#E8CF96" />
+                </g>
+                <g transform="translate(116, 392)">
+                  <rect x="0" y="5" width="28" height="20" rx="2" fill="#F7F3EB" stroke="#D5CCB8" stroke-width="0.8" />
+                  <rect x="-1.5" y="1" width="31" height="5" rx="1.5" fill="#ECE4D4" />
+                  <rect x="11.5" y="1" width="5" height="24" fill="#8B1E24" />
+                </g>
+                <g transform="translate(212, 386)">
+                  <rect x="0" y="6" width="32" height="24" rx="2" fill="#17402F" stroke="#0C241A" stroke-width="0.8" />
+                  <rect x="-2" y="2" width="36" height="6" rx="1.5" fill="#1F543E" />
+                  <rect x="13" y="2" width="6" height="28" fill="#E8CF96" />
+                  <path d="M16 2 C10 -5 4 0 16 2 C28 0 22 -5 16 2 Z" fill="#C5A059" />
+                </g>
+                <g transform="translate(240, 394)">
+                  <rect x="0" y="4" width="26" height="18" rx="2" fill="#C5A059" stroke="#9B7837" stroke-width="0.8" />
+                  <rect x="10.5" y="4" width="5" height="18" fill="#8B1E24" />
+                  <rect x="0" y="10" width="26" height="4" fill="#8B1E24" />
+                </g>
+              </g>
+
+              <g class="tree-star" id="tree-star" transform="translate(180, 32)">
+                <circle r="24" fill="url(#warmLightGlow)" />
+                <path d="M0 -22 L4.5 -5.5 L20 -10 L7.5 -1 L22 0 L7.5 1 L20 10 L4.5 5.5 L0 22 L-4.5 5.5 L-20 10 L-7.5 1 L-22 0 L-7.5 -1 L-20 -10 L-4.5 -5.5 Z" fill="#C5A059" stroke="#F6E5BD" stroke-width="0.9" />
+                <circle r="4.5" fill="#FFF4D6" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="character-wrap character-left" id="char-left">
+          <svg viewBox="0 0 130 190" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="62" cy="182" rx="34" ry="6" fill="rgba(7, 18, 13, 0.34)" />
+            <g class="character-body">
+              <path d="M46 138 L42 174 M72 138 L76 174" stroke="#1E1512" stroke-width="9" stroke-linecap="round" />
+              <ellipse cx="43" cy="176" rx="9" ry="4.5" fill="#2A1D18" />
+              <ellipse cx="78" cy="176" rx="9" ry="4.5" fill="#2A1D18" />
+
+              <path d="M35 80 C34 108 32 140 34 146 L88 146 C90 140 86 108 82 80 Z" fill="#8B1E24" />
+              <path d="M34 143 L88 143 L88 148 L34 148 Z" fill="#F7F3EB" />
+              <circle cx="62" cy="100" r="2.2" fill="#C5A059" />
+              <circle cx="62" cy="115" r="2.2" fill="#C5A059" />
+              <circle cx="62" cy="130" r="2.2" fill="#C5A059" />
+
+              <path class="scarf-tail" d="M42 78 C32 88 26 102 28 118 L38 119 C38 105 42 93 49 84 Z" fill="#F7F3EB" />
+              <rect x="40" y="72" width="42" height="12" rx="6" fill="#F7F3EB" />
+
+              <circle cx="61" cy="52" r="20" fill="#F1C9AE" />
+              <circle cx="69" cy="55" r="3.2" fill="#DF8E86" opacity="0.55" />
+              <circle cx="67" cy="49" r="1.7" fill="#1F1916" />
+              <path d="M64 59 Q68 62 72 58" fill="none" stroke="#8B4A43" stroke-width="1.3" stroke-linecap="round" />
+
+              <path d="M40 46 C42 22 76 16 86 38 C76 42 52 44 40 46 Z" fill="#8B1E24" />
+              <rect x="39" y="42" width="44" height="8" rx="4" fill="#F7F3EB" />
+              <circle cx="88" cy="39" r="6" fill="#F7F3EB" />
+
+              <g class="character-arm" id="char-left-arm">
+                <path d="M74 84 Q96 86 108 68" fill="none" stroke="#75171C" stroke-width="11" stroke-linecap="round" />
+                <circle cx="109" cy="67" r="6" fill="#F7F3EB" />
+                <circle cx="115" cy="73" r="6.5" fill="#C5A059" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="character-wrap character-right" id="char-right">
+          <svg viewBox="0 0 130 190" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="68" cy="182" rx="34" ry="6" fill="rgba(7, 18, 13, 0.34)" />
+            <g class="character-body">
+              <path d="M54 138 L50 174 M80 138 L84 174" stroke="#1E1512" stroke-width="9" stroke-linecap="round" />
+              <ellipse cx="48" cy="176" rx="9" ry="4.5" fill="#2A1D18" />
+              <ellipse cx="83" cy="176" rx="9" ry="4.5" fill="#2A1D18" />
+
+              <path d="M46 80 C42 108 38 140 40 146 L94 146 C96 140 94 108 93 80 Z" fill="#17402F" />
+              <path d="M40 143 L94 143 L94 148 L40 148 Z" fill="#C5A059" opacity="0.85" />
+              <circle cx="67" cy="100" r="2.2" fill="#C5A059" />
+              <circle cx="67" cy="115" r="2.2" fill="#C5A059" />
+              <circle cx="67" cy="130" r="2.2" fill="#C5A059" />
+
+              <path class="scarf-tail" d="M84 78 C95 90 98 104 96 118 L86 119 C87 106 84 94 78 84 Z" fill="#8B1E24" />
+              <rect x="46" y="72" width="42" height="12" rx="6" fill="#8B1E24" />
+
+              <circle cx="67" cy="52" r="20" fill="#ECC0A4" />
+              <circle cx="59" cy="55" r="3.2" fill="#DF8E86" opacity="0.55" />
+              <circle cx="61" cy="49" r="1.7" fill="#1F1916" />
+              <path d="M56 58 Q60 62 64 59" fill="none" stroke="#8B4A43" stroke-width="1.3" stroke-linecap="round" />
+
+              <path d="M88 46 C86 22 52 16 42 38 C52 42 76 44 88 46 Z" fill="#F7F3EB" />
+              <rect x="45" y="42" width="44" height="8" rx="4" fill="#8B1E24" />
+              <circle cx="40" cy="39" r="6" fill="#C5A059" />
+
+              <g class="character-arm-right" id="char-right-arm">
+                <path d="M54 84 Q32 86 20 68" fill="none" stroke="#133527" stroke-width="11" stroke-linecap="round" />
+                <circle cx="19" cy="67" r="6" fill="#8B1E24" />
+                <circle cx="13" cy="61" r="6.5" fill="#FFF2CC" opacity="0.92" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="santa-sky-layer" id="santa-sky-layer">
+          <svg class="santa-sky-svg" viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+            <path d="M130 92 Q250 84 480 68" fill="none" stroke="#C5A059" stroke-width="1.2" opacity="0.72" />
+            <path d="M138 100 Q260 92 490 76" fill="none" stroke="#E2C78E" stroke-width="1" opacity="0.58" />
+
+            <g transform="translate(220, 48)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#523622" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M64 31 L74 34" stroke="#8B1E24" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(262, 58)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#6B472D" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#E2C78E" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M64 31 L74 34" stroke="#C5A059" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(335, 38)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#5D3E28" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M64 31 L74 34" stroke="#8B1E24" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(378, 48)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#744E32" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#E2C78E" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M64 31 L74 34" stroke="#C5A059" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(450, 26)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#63422A" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#C5A059" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M64 31 L74 34" stroke="#8B1E24" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(495, 36)">
+              <path d="M10 42 Q26 32 48 34 Q62 35 72 28 L76 16 L84 14 L82 24 L92 26 L88 32 L78 33 Q74 44 62 46 L58 64 L52 64 L54 48 L24 49 L16 65 L10 64 L16 47 L6 52 Z" fill="#7D5436" />
+              <path d="M77 14 L73 4 M75 9 L79 5 M77 14 L83 6" fill="none" stroke="#E2C78E" stroke-width="1.4" stroke-linecap="round" />
+              <circle cx="92" cy="28" r="3.4" fill="#E33E44" />
+              <path d="M64 31 L74 34" stroke="#C5A059" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(18, 52)">
+              <path d="M8 70 L118 70 C134 70 144 60 138 50" fill="none" stroke="#C5A059" stroke-width="3.6" stroke-linecap="round" />
+              <line x1="36" y1="54" x2="36" y2="70" stroke="#9B7837" stroke-width="3" />
+              <line x1="94" y1="54" x2="94" y2="70" stroke="#9B7837" stroke-width="3" />
+
+              <path d="M14 26 C18 48 38 60 66 60 L114 60 C124 60 130 50 126 36 L108 35 C96 35 86 27 74 27 L32 27 Z" fill="#7A171D" stroke="#C5A059" stroke-width="1.8" />
+              <path d="M14 26 Q34 18 48 27" fill="none" stroke="#C5A059" stroke-width="2.5" stroke-linecap="round" />
+
+              <path d="M36 27 C31 8 52 -4 72 6 C84 12 86 24 80 30 Z" fill="#9E7937" />
+              <rect x="74" y="10" width="22" height="18" rx="2" fill="#F7F3EB" stroke="#8B1E24" stroke-width="1.4" />
+              <line x1="85" y1="10" x2="85" y2="28" stroke="#8B1E24" stroke-width="2.5" />
+
+              <path d="M90 10 C84 22 84 36 90 42 L118 42 C122 32 118 18 112 10 Z" fill="#8B1E24" />
+              <circle cx="104" cy="2" r="9.5" fill="#F2C7AC" />
+              <path d="M95 4 C94 16 100 22 106 22 C112 22 116 16 114 4 Z" fill="#F7F3EB" />
+              <path d="M94 -2 C96 -14 114 -15 120 -6 C114 -4 100 -3 94 -2 Z" fill="#8B1E24" />
+              <rect x="93" y="-4" width="22" height="4.5" rx="2.2" fill="#F7F3EB" />
+              <circle cx="122" cy="-5" r="3.2" fill="#F7F3EB" />
+
+              <g class="santa-drop-arm" id="santa-drop-arm">
+                <path d="M104 18 Q116 32 114 46" fill="none" stroke="#75171C" stroke-width="7.5" stroke-linecap="round" />
+                <circle cx="114" cy="48" r="4" fill="#F7F3EB" />
+                <g id="santa-sleigh-gift" transform="translate(102, 46)">
+                  <rect x="0" y="4" width="22" height="16" rx="2" fill="#F7F3EB" stroke="#DCD2BE" stroke-width="0.9" />
+                  <rect x="-1" y="1" width="24" height="5" rx="1" fill="#EDE5D5" />
+                  <rect x="9" y="1" width="4" height="19" fill="#8B1E24" />
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="gift-stage" id="gift-stage">
+          <div class="gift-glow-core" id="gift-glow-core"></div>
+          <svg class="gift-svg" viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+            <g class="gift-chute" id="gift-chute">
+              <path d="M62 12 C62 -16 158 -16 158 12 Q134 4 110 10 Q86 4 62 12 Z" fill="#8B1E24" stroke="#E8CF96" stroke-width="1.2" />
+              <path d="M84 9 C84 -10 136 -10 136 9 Q110 5 84 9 Z" fill="#F7F3EB" opacity="0.88" />
+              <line x1="66" y1="12" x2="104" y2="86" stroke="#E8CF96" stroke-width="1" opacity="0.85" />
+              <line x1="154" y1="12" x2="116" y2="86" stroke="#E8CF96" stroke-width="1" opacity="0.85" />
+              <line x1="110" y1="10" x2="110" y2="86" stroke="#E8CF96" stroke-width="0.9" opacity="0.7" />
+            </g>
+
+            <ellipse class="gift-snow-puff" id="gift-snow-puff" cx="110" cy="212" rx="92" ry="13" fill="rgba(247, 243, 235, 0.85)" />
+            <ellipse cx="110" cy="214" rx="84" ry="11" fill="rgba(6, 16, 11, 0.44)" />
+
+            <rect x="34" y="114" width="152" height="96" rx="6" fill="#F7F3EB" stroke="#DCD2BE" stroke-width="1.2" />
+            <rect x="34" y="114" width="152" height="14" fill="#E3D9C4" opacity="0.7" />
+            <path d="M44 122 L176 122 L176 202 L44 202 Z" fill="#5A0F14" opacity="0.14" />
+
+            <rect x="98" y="114" width="24" height="96" fill="#8B1E24" />
+            <line x1="100" y1="114" x2="100" y2="210" stroke="#C5A059" stroke-width="0.9" opacity="0.75" />
+            <line x1="120" y1="114" x2="120" y2="210" stroke="#C5A059" stroke-width="0.9" opacity="0.75" />
+
+            <g class="gift-lid-group" id="gift-lid">
+              <rect x="26" y="94" width="168" height="26" rx="5" fill="#F7F3EB" stroke="#D8CEBA" stroke-width="1.2" />
+              <rect x="26" y="112" width="168" height="8" rx="2" fill="#E8DFCD" />
+              <rect x="98" y="94" width="24" height="26" fill="#8B1E24" />
+              <line x1="100" y1="94" x2="100" y2="120" stroke="#C5A059" stroke-width="0.9" opacity="0.75" />
+              <line x1="120" y1="94" x2="120" y2="120" stroke="#C5A059" stroke-width="0.9" opacity="0.75" />
+
+              <g id="gift-bow">
+                <path class="gift-ribbon-tail-l" id="ribbon-tail-l" d="M104 94 C90 104 74 114 62 118 L72 123 C84 117 96 106 108 98 Z" fill="#70151A" />
+                <path class="gift-ribbon-tail-r" id="ribbon-tail-r" d="M116 94 C130 104 146 114 158 118 L148 123 C136 117 124 106 112 98 Z" fill="#70151A" />
+                <path class="gift-bow-left" id="bow-left" d="M108 92 C78 60 48 74 62 94 C72 104 94 98 108 94 Z" fill="#8B1E24" stroke="#C5A059" stroke-width="0.9" />
+                <path class="gift-bow-right" id="bow-right" d="M112 92 C142 60 172 74 158 94 C148 104 126 98 112 94 Z" fill="#A1242B" stroke="#C5A059" stroke-width="0.9" />
+                <rect class="gift-bow-knot" id="bow-knot" x="101" y="84" width="18" height="14" rx="5" fill="#75161B" stroke="#C5A059" stroke-width="0.9" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="snow-horizon">
+          <svg viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 95 Q340 42 740 88 T1440 74 L1440 220 L0 220 Z" fill="#DCD4C2" opacity="0.9" />
+            <path d="M0 120 Q420 75 860 112 T1440 102 L1440 220 L0 220 Z" fill="#F7F3EB" />
+          </svg>
+        </div>
+      </section>
+
+      <div class="stage-dimmer" id="stage-dimmer"></div>
+
+      <section class="card-scene d-flex align-items-center justify-content-center" id="card-scene">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+              <div class="card-wrapper" id="card-wrapper">
+                <article class="editorial-card text-center">
+                  <div class="card-inner-border">
+                    <svg class="card-corner card-corner-tl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 34 C6 18 18 6 34 6" fill="none" stroke="#C5A059" stroke-width="1.2" />
+                      <path d="M10 22 C12 14 18 10 24 10 C20 15 16 19 10 22 Z" fill="#0F291E" opacity="0.75" />
+                      <circle cx="11" cy="11" r="2.2" fill="#8B1E24" />
+                      <circle cx="15" cy="9" r="1.8" fill="#8B1E24" />
+                    </svg>
+                    <svg class="card-corner card-corner-tr" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 34 C6 18 18 6 34 6" fill="none" stroke="#C5A059" stroke-width="1.2" />
+                      <path d="M10 22 C12 14 18 10 24 10 C20 15 16 19 10 22 Z" fill="#0F291E" opacity="0.75" />
+                      <circle cx="11" cy="11" r="2.2" fill="#8B1E24" />
+                      <circle cx="15" cy="9" r="1.8" fill="#8B1E24" />
+                    </svg>
+                    <svg class="card-corner card-corner-bl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 34 C6 18 18 6 34 6" fill="none" stroke="#C5A059" stroke-width="1.2" />
+                      <path d="M10 22 C12 14 18 10 24 10 C20 15 16 19 10 22 Z" fill="#0F291E" opacity="0.75" />
+                      <circle cx="11" cy="11" r="2.2" fill="#8B1E24" />
+                      <circle cx="15" cy="9" r="1.8" fill="#8B1E24" />
+                    </svg>
+                    <svg class="card-corner card-corner-br" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 34 C6 18 18 6 34 6" fill="none" stroke="#C5A059" stroke-width="1.2" />
+                      <path d="M10 22 C12 14 18 10 24 10 C20 15 16 19 10 22 Z" fill="#0F291E" opacity="0.75" />
+                      <circle cx="11" cy="11" r="2.2" fill="#8B1E24" />
+                      <circle cx="15" cy="9" r="1.8" fill="#8B1E24" />
+                    </svg>
+
+                    <div class="card-kicker">Edición Navideña · Diciembre</div>
+
+                    <div class="scratch-box" id="scratch-box">
+                      <div class="reveal-content">
+                        <p class="reveal-recipient" id="card-recipient"></p>
+                        <h1 class="reveal-title" id="card-headline">Merry Christmas</h1>
+                        <div class="reveal-divider"></div>
+                        <p class="reveal-subtitle" id="card-subtitle">Feliz Navidad</p>
+                      </div>
+                      <canvas id="scratch-canvas"></canvas>
+                    </div>
+
+                    <p class="card-hint-line" id="scratch-hint">Rasca la tarjeta para descubrir tu mensaje</p>
+
+                    <div class="close-btn-wrap" id="close-btn-wrap">
+                      <button type="button" class="btn btn-editorial-close" id="close-card-btn">Cerrar</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="hud-bottom">
+        <div class="container text-center">
+          <div class="scroll-cue" id="scroll-cue">
+            <span>Desliza hacia abajo para continuar</span>
+            <span class="scroll-stem"></span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer-credit" id="page-footer-credit">
+        Developed by Tayyab Rehman
+      </footer>
+    </div>
+  </main>
+
+  <script src="js/card-config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
